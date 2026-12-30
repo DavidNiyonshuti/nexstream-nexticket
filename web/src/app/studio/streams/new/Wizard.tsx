@@ -15,7 +15,8 @@ const CATEGORIES = ["music", "sports", "talks", "comedy", "culture", "festivals"
 const DRAFT_ID = "draft-nexlive";
 
 type Form = {
-  title: string; category: string; description: string; poster: string | null; posterName: string;
+  title: string; category: string; description: string;
+  cover: string | null; coverName: string; poster: string | null; posterName: string;
   date: string; time: string; access: "free" | "paid"; price: string; eventId: string; replay: boolean;
   feature: boolean; slotId: string; weeks: number; waiver: boolean; waiverReason: string;
 };
@@ -26,13 +27,12 @@ export function Wizard({ events, slots, fallbackImage }: { events: Ev[]; slots: 
   const [published, setPublished] = useState(false);
   const [error, setError] = useState("");
   const [f, setF] = useState<Form>({
-    title: "", category: "", description: "", poster: null, posterName: "",
+    title: "", category: "", description: "", cover: null, coverName: "", poster: null, posterName: "",
     date: "2027-01-24", time: "19:00", access: "paid", price: "3000", eventId: "", replay: true,
     feature: false, slotId: slots[0]?.id ?? "", weeks: 1, waiver: false, waiverReason: "",
   });
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }));
   const signal = useSignal();
-  const fileRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const price = Number(f.price) || 0;
@@ -44,6 +44,8 @@ export function Wizard({ events, slots, fallbackImage }: { events: Ev[]; slots: 
     if (i === 0) {
       if (!f.title.trim()) return "Add a title.";
       if (!f.category) return "Pick a category.";
+      if (!f.cover) return "Add a landscape cover (16:9).";
+      if (!f.poster) return "Add a portrait poster (2:3).";
     }
     if (i === 1) {
       if (!f.date || !f.time) return "Set a date and start time.";
@@ -120,52 +122,45 @@ export function Wizard({ events, slots, fallbackImage }: { events: Ev[]; slots: 
       <div ref={contentRef} className="min-w-0 scroll-mt-20">
         {step === 0 && (
           <Card title="Details" description="What viewers see on the stream page.">
-            <div className="grid gap-5 md:grid-cols-[1fr_220px]">
-              <div className="space-y-4">
-                <div>
-                  <label htmlFor="title" className={label}>Title</label>
-                  <input id="title" className={input} value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Kigali Live Sessions: Episode 4" maxLength={80} />
-                </div>
-                <div>
-                  <label htmlFor="category" className={label}>Category</label>
-                  <select id="category" className={input} value={f.category} onChange={(e) => set("category", e.target.value)}>
-                    <option value="">Select…</option>
-                    {CATEGORIES.map((c) => <option key={c} value={c}>{c[0].toUpperCase() + c.slice(1)}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="desc" className={label}>Description</label>
-                  <textarea id="desc" rows={4} className={`${input} h-auto py-2`} value={f.description} onChange={(e) => set("description", e.target.value)} placeholder="One or two sentences." maxLength={280} />
-                  <p className="mt-1 text-right text-xs text-zinc-400">{f.description.length}/280</p>
-                </div>
+            <div className="space-y-4">
+              <div>
+                <label htmlFor="title" className={label}>Title</label>
+                <input id="title" className={input} value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Kigali Live Sessions: Episode 4" maxLength={80} />
               </div>
               <div>
-                <p className={label}>Poster</p>
-                <input
-                  ref={fileRef} type="file" accept="image/*" className="sr-only" id="poster"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    if (f.poster) URL.revokeObjectURL(f.poster);
-                    setF((x) => ({ ...x, poster: URL.createObjectURL(file), posterName: file.name }));
-                  }}
-                />
-                {f.poster ? (
-                  <div className="relative aspect-[2/3] overflow-hidden rounded-lg border border-zinc-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- local preview of an uploaded file */}
-                    <img src={f.poster} alt="Poster preview" className="size-full object-cover" />
-                    <button type="button" onClick={() => { URL.revokeObjectURL(f.poster!); setF((x) => ({ ...x, poster: null, posterName: "" })); }} aria-label="Remove poster" className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md bg-white/90 text-zinc-700 shadow-sm">
-                      <X className="size-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <label htmlFor="poster" className="flex aspect-[2/3] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-zinc-300 bg-zinc-50 text-center text-sm text-zinc-500 hover:bg-zinc-100">
-                    <ImagePlus className="size-5" />
-                    <span>Upload poster</span>
-                    <span className="text-xs text-zinc-400">2:3 · JPG or PNG</span>
-                  </label>
-                )}
+                <label htmlFor="category" className={label}>Category</label>
+                <select id="category" className={input} value={f.category} onChange={(e) => set("category", e.target.value)}>
+                  <option value="">Select…</option>
+                  {CATEGORIES.map((c) => <option key={c} value={c}>{c[0].toUpperCase() + c.slice(1)}</option>)}
+                </select>
               </div>
+              <div>
+                <label htmlFor="desc" className={label}>Description</label>
+                <textarea id="desc" rows={4} className={`${input} h-auto py-2`} value={f.description} onChange={(e) => set("description", e.target.value)} placeholder="One or two sentences." maxLength={280} />
+                <p className="mt-1 text-right text-xs text-zinc-400">{f.description.length}/280</p>
+              </div>
+
+              {/* Artwork: both shapes are required, each is used in different places */}
+              <fieldset>
+                <legend className={label}>Artwork</legend>
+                <p className="-mt-1 mb-3 text-xs text-zinc-500">Upload both. NexStream picks the right shape for each screen.</p>
+                <div className="grid gap-4 sm:grid-cols-[8fr_3fr]">{/* 16:9 and 2:3 tiles come out the same height */}
+                  <ArtworkUpload
+                    id="cover" title="Landscape cover" ratio="16:9" size="1920 × 1080"
+                    usedFor="Desktop hero, stream cards, player"
+                    aspect="aspect-video" value={f.cover}
+                    onPick={(url, name) => { if (f.cover) URL.revokeObjectURL(f.cover); setF((x) => ({ ...x, cover: url, coverName: name })); }}
+                    onClear={() => { if (f.cover) URL.revokeObjectURL(f.cover); setF((x) => ({ ...x, cover: null, coverName: "" })); }}
+                  />
+                  <ArtworkUpload
+                    id="poster" title="Portrait poster" ratio="2:3" size="1080 × 1620"
+                    usedFor="Phone hero, poster cards, Top 10"
+                    aspect="aspect-[2/3]" value={f.poster}
+                    onPick={(url, name) => { if (f.poster) URL.revokeObjectURL(f.poster); setF((x) => ({ ...x, poster: url, posterName: name })); }}
+                    onClear={() => { if (f.poster) URL.revokeObjectURL(f.poster); setF((x) => ({ ...x, poster: null, posterName: "" })); }}
+                  />
+                </div>
+              </fieldset>
             </div>
           </Card>
         )}
@@ -282,7 +277,7 @@ export function Wizard({ events, slots, fallbackImage }: { events: Ev[]; slots: 
                   {signal.state === "receiving" ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element -- mock preview frame */}
-                      <img src={f.poster ?? fallbackImage} alt="Preview of the incoming feed" className="absolute inset-0 size-full object-cover" />
+                      <img src={f.cover ?? fallbackImage} alt="Preview of the incoming feed" className="absolute inset-0 size-full object-cover" />
                       <span className="absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-medium text-white">Preview · not public</span>
                     </>
                   ) : signal.state === "connecting" ? (
@@ -362,7 +357,8 @@ export function Wizard({ events, slots, fallbackImage }: { events: Ev[]; slots: 
             <dl className="divide-y divide-zinc-100 text-sm">
               <Row k="Title" v={f.title} edit={() => go(0)} />
               <Row k="Category" v={f.category ? f.category[0].toUpperCase() + f.category.slice(1) : "—"} edit={() => go(0)} />
-              <Row k="Poster" v={f.posterName || "Not added"} edit={() => go(0)} />
+              <Row k="Landscape cover" v={f.coverName || "Not added"} edit={() => go(0)} />
+              <Row k="Portrait poster" v={f.posterName || "Not added"} edit={() => go(0)} />
               <Row k="Starts" v={`${when} · Africa/Kigali`} edit={() => go(1)} />
               <Row k="Access" v={f.access === "free" ? "Free" : `${fmtRwf(price)} pass · you get ${fmtRwf(price * 0.8)}`} edit={() => go(1)} />
               <Row k="Linked event" v={linkedEvent?.title ?? "None"} edit={() => go(1)} />
@@ -446,6 +442,41 @@ function Row({ k, v, edit }: { k: string; v: string; edit: () => void }) {
       <dt className="w-32 shrink-0 text-zinc-500">{k}</dt>
       <dd className="min-w-0 flex-1 break-words text-zinc-900">{v || "—"}</dd>
       <button type="button" onClick={edit} className="shrink-0 text-xs font-medium text-zinc-600 hover:text-zinc-900">Edit</button>
+    </div>
+  );
+}
+
+/** One artwork drop zone with local preview. Declared outside the wizard so it keeps state. */
+function ArtworkUpload({ id, title, ratio, size, usedFor, aspect, value, onPick, onClear }: {
+  id: string; title: string; ratio: string; size: string; usedFor: string; aspect: string;
+  value: string | null; onPick: (url: string, name: string) => void; onClear: () => void;
+}) {
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+        <span className="text-[13px] font-medium text-zinc-800">{title}</span>
+        <span className="text-xs text-zinc-400">{ratio} · {size}</span>
+      </div>
+      <input
+        type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" id={id}
+        onChange={(e) => { const file = e.target.files?.[0]; if (file) onPick(URL.createObjectURL(file), file.name); e.target.value = ""; }}
+      />
+      {value ? (
+        <div className={`relative ${aspect} overflow-hidden rounded-lg border border-zinc-200`}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- local preview of an uploaded file */}
+          <img src={value} alt={`${title} preview`} className="size-full object-cover" />
+          <button type="button" onClick={onClear} aria-label={`Remove ${title.toLowerCase()}`} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md bg-white/90 text-zinc-700 shadow-sm">
+            <X className="size-4" />
+          </button>
+        </div>
+      ) : (
+        <label htmlFor={id} className={`flex ${aspect} cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-3 text-center text-sm text-zinc-500 hover:bg-zinc-100`}>
+          <ImagePlus className="size-5" />
+          <span>Upload {title.toLowerCase()}</span>
+          <span className="text-xs text-zinc-400">JPG, PNG or WebP</span>
+        </label>
+      )}
+      <p className="mt-1.5 text-xs text-zinc-500">Used for: {usedFor}</p>
     </div>
   );
 }
