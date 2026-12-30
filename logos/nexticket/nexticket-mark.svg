@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">NexTicket mark</title>
+  <g id="mark" transform="translate(-883.56 -1047.40) scale(1.4563)">
+  <defs>
+    <mask id="ntm-perforation" maskUnits="userSpaceOnUse" x="700" y="700" width="250" height="250">
+      <rect x="700" y="700" width="250" height="250" fill="#fff"/>
+      <g fill="#000"><circle cx="806.0" cy="843.8" r="2.7"/><circle cx="813.8" cy="848.8" r="2.7"/><circle cx="822.4" cy="854.6" r="2.7"/><circle cx="830.4" cy="860.6" r="2.7"/></g>
+    </mask>
+  </defs>
+  <g id="x-mark">
+    <path id="x-body" fill-rule="evenodd" fill="#2AE196" d="M694.50 845.38L746.75 920.30L693.31 995.88L743.33 995.88L773.93 956.00L804.05 995.88L854.49 995.88L745.14 844.05L699.04 844.05C697.24 844.21 695.97 844.41 694.50 845.38Z"/>
+    <path id="fold-shadow" fill-rule="evenodd" fill="#11A465" d="M774.75 954.52L783.54 966.75L802.98 927.22C803.32 924.49 801.19 922.52 799.25 921.00L774.75 954.52Z"/>
+    <g id="ticket-group">
+      <path id="ticket-stub" fill-rule="evenodd" fill="#2AE196" mask="url(#ntm-perforation)" d="M827.25 792.25L799.52 832.48C800.92 835.66 801.42 837.97 799.84 841.16L793.10 842.50L774.75 867.90L808.53 913.25L837.99 874.01C836.92 870.40 835.76 868.03 837.17 864.33L844.22 862.53L872.25 824.07C869.23 819.84 864.85 818.29 860.37 816.00C857.24 816.97 854.07 818.82 850.76 819.05C845.39 819.42 839.05 814.26 838.27 809.03C837.82 806.07 838.69 803.10 838.75 800.14L827.25 792.25Z"/>
+      <path id="stub-fold" fill-rule="evenodd" fill="#11A465" d="M776.00 866.94L806.69 908.69L783.00 857.75L776.00 866.94Z"/>
+    </g>
+  </g>
+  </g>
+</svg>

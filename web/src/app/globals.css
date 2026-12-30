@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Brand tokens — mirror brand-guide/tokens.css. Flat colours only: no gradients. */
+@theme {
+  /* NexStream · dark-first */
+  --color-ns-bg: #0e0f11;
+  --color-ns-surface: #17191c;
+  --color-ns-surface-2: #22252a;
+  --color-ns-border: #2e3238;
+  --color-ns-text: #f4f5f6;
+  --color-ns-muted: #a3a9b2;
+  --color-ns-orange: #dd4200;
+  --color-ns-orange-600: #be3900;
+  --color-ns-live: #ff5401;
+  --color-ns-red: #ff2d46;
+
+  /* NexTicket · light-first */
+  --color-nt-bg: #f6faf8;
+  --color-nt-surface: #ffffff;
+  --color-nt-border: #dce7e2;
+  --color-nt-text: #0b1f18;
+  --color-nt-muted: #5b6f67;
+  --color-nt-mint: #2ae196;
+  --color-nt-mint-50: #eefdf7;
+  --color-nt-mint-100: #d9faec;
+  --color-nt-forest: #0e4b32;
+  --color-nt-forest-50: #ecf1ef;
+  --color-nt-forest-100: #d4dfda;
+  --color-nt-teal: #004b4b;
+  --color-nt-fold: #11a465;
+  --color-nt-success: #0a7f4e;
+  --color-nt-warning: #f5a524;
+  --color-nt-night: #062b22;
+}
+
+@theme inline {
+  --font-ns-display: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-ns-body: var(--font-inter), system-ui, sans-serif;
+  --font-nt-display: var(--font-outfit), "Helvetica Neue", Arial, sans-serif;
+  --font-nt-body: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ───────────────────────── Theme switching ─────────────────────────
+   Each platform's pages sit in <ThemeScope data-platform data-theme>.
+   Tokens are re-pointed per theme; a few hard-coded utilities are mapped too.
+   Logos: .show-light / .show-dark pick the right artwork. */
+[data-theme="dark"] .show-light,
+[data-theme="light"] .show-dark {
+  display: none !important;
+}
+
+/* NexStream · light mode (default is dark) */
+[data-platform="stream"][data-theme="light"] {
+  --color-ns-bg: #f4f5f6;
+  --color-ns-surface: #ffffff;
+  --color-ns-surface-2: #e8eaed;
+  --color-ns-border: #d9dde2;
+  --color-ns-text: #0e0f11;
+  --color-ns-muted: #5b616b;
+  /* white ↔ ink: glass panels, chips and text over glass flip together */
+  --color-white: #0e0f11;
+  --color-black: #ffffff;
+}
+[data-platform="stream"][data-theme="light"] :is(.bg-ns-red, .bg-ns-orange-600, .bg-ns-live, .bg-nt-forest) {
+  color: #ffffff;
+}
+[data-platform="stream"][data-theme="light"] :is(.bg-ns-red, .bg-ns-live) .bg-white {
+  background-color: #ffffff;
+}
+
+/* NexTicket · dark mode (default is light) */
+[data-platform="tickets"][data-theme="dark"] {
+  --color-nt-bg: #07130f;
+  --color-nt-surface: #0f1f19;
+  --color-nt-border: #1f3a30;
+  --color-nt-text: #e6f2ec;
+  --color-nt-muted: #8fa69c;
+  --color-nt-forest-50: #132a21;
+  --color-nt-forest-100: #1b3a2e;
+  --color-nt-mint-50: #0f2a1f;
+  --color-nt-mint-100: #14372a;
+  --color-nt-success: #2ae196;
+}
+[data-platform="tickets"][data-theme="dark"] .bg-white { background-color: #0f1f19; }
+[data-platform="tickets"][data-theme="dark"] .bg-white\/70 { background-color: rgb(15 31 25 / 0.7); }
+[data-platform="tickets"][data-theme="dark"] .bg-white\/75 { background-color: rgb(15 31 25 / 0.75); }
+[data-platform="tickets"][data-theme="dark"] .bg-white\/80 { background-color: rgb(15 31 25 / 0.8); }
+[data-platform="tickets"][data-theme="dark"] .hover\:bg-white:hover,
+[data-platform="tickets"][data-theme="dark"] .hover\:bg-white\/70:hover { background-color: #16291f; }
+[data-platform="tickets"][data-theme="dark"] .ring-black\/5 { --tw-ring-color: rgb(255 255 255 / 0.08); }
+[data-platform="tickets"][data-theme="dark"] .text-nt-forest { color: #b2f4d9; }
+/* mint surfaces keep forest ink */
+[data-platform="tickets"][data-theme="dark"] .bg-nt-mint,
+[data-platform="tickets"][data-theme="dark"] .bg-nt-mint .text-nt-forest { color: #0e4b32; }

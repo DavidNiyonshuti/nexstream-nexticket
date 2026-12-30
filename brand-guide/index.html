@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexventures Brand Guide — NexStream & NexTicket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181B;background:#F3F4F6;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  header.top{background:#fff;border-bottom:1px solid #E4E6EA;position:sticky;top:0;z-index:10}
+  header.top .wrap{display:flex;gap:24px;align-items:center;height:60px}
+  header.top b{font-family:Montserrat;font-weight:800;letter-spacing:.02em}
+  header.top nav{display:flex;gap:18px;font-size:14px;margin-left:auto}
+  header.top nav a{text-decoration:none;color:#5A616B}
+  header.top nav a:hover{color:#15181B}
+  .hero{padding:72px 0 40px}
+  .hero h1{font-family:Montserrat;font-weight:800;font-size:44px;line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+  .hero p{max-width:720px;color:#4A515B;font-size:18px;margin:0}
+  section.brand{padding:72px 0}
+  section.brand + section.brand{border-top:1px solid #E4E6EA}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#6B7280;margin:0 0 8px}
+  h2{font-size:34px;margin:0 0 8px;line-height:1.15}
+  h3{font-size:20px;margin:56px 0 16px}
+  p.lead{font-size:17px;color:#4A515B;max-width:760px;margin:0 0 8px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid #E4E6EA;border-radius:14px;padding:24px}
+  .tile{border-radius:14px;display:flex;align-items:center;justify-content:center;padding:40px;min-height:200px;border:1px solid #E4E6EA}
+  .tile img{max-width:100%;height:auto}
+  .tile.dark{border-color:transparent}
+  .cap{font-size:13px;color:#6B7280;margin-top:8px}
+  .swatch{border-radius:14px;overflow:hidden;border:1px solid #E4E6EA;background:#fff}
+  .swatch .chip{height:110px;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:600}
+  .swatch .meta{padding:12px 14px;font-size:13px}
+  .swatch .meta b{display:block;font-size:15px}
+  .swatch code{font-size:12px;color:#4A515B}
+  .ramp{display:grid;grid-template-columns:repeat(10,1fr);border-radius:12px;overflow:hidden;border:1px solid #E4E6EA}
+  .ramp div{height:64px;font-size:10px;padding:6px;display:flex;flex-direction:column;justify-content:flex-end}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #E4E6EA}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #EEF0F2;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6B7280;background:#FAFAFB}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .pass{background:#DCFCE7;color:#14532D} .lg{background:#FEF3C7;color:#78350F} .fail{background:#FEE2E2;color:#7F1D1D}
+  .dont{position:relative}
+  .dont::after{content:"✕";position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;background:#E5484D;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .typespec{display:flex;flex-direction:column;gap:6px}
+  .specimen{font-size:64px;line-height:1;margin:6px 0 12px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  pre{background:#0F1115;color:#E6E8EB;padding:18px;border-radius:12px;overflow:auto;font-size:13px}
+  .anim-stage{border-radius:16px;display:flex;align-items:center;justify-content:center;min-height:260px;padding:40px;position:relative}
+  .anim-stage img{width:100%;max-width:640px}
+  .replay{position:absolute;bottom:14px;right:14px;font:600 13px Inter;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  ul.clean{padding-left:18px;margin:8px 0} ul.clean li{margin:4px 0}
+  /* NexStream UI sample */
+  .ns-ui{background:var(--ns-bg);color:var(--ns-text);border-radius:16px;padding:28px;font-family:var(--ns-font-body)}
+  .ns-ui h4{font-family:var(--ns-font-display);font-weight:800;font-size:30px;margin:10px 0 6px;letter-spacing:-.01em}
+  .ns-ui .badge{background:var(--ns-live);color:#fff;font-weight:700;font-size:11px;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
+  .ns-ui .btn{background:var(--ns-cta-bg);color:#fff;border:0;border-radius:var(--ns-radius);padding:12px 20px;font-weight:700;font-family:var(--ns-font-body);font-size:15px}
+  .ns-ui .btn.ghost{background:var(--ns-surface-2);color:var(--ns-text)}
+  .ns-ui .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .ns-ui .poster{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,#2A2E35,#17191C);border:1px solid var(--ns-border);display:flex;align-items:flex-end;padding:10px;font-size:12px;color:var(--ns-text-muted)}
+  .ns-ui .poster.hot{background:linear-gradient(160deg,#9B2F01,#DD4200 60%,#FF5401)}
+  .ns-ui .poster.hot span{color:#fff}
+  /* NexTicket UI sample */
+  .nt-ui{background:var(--nt-bg);color:var(--nt-text);border-radius:16px;padding:28px;font-family:var(--nt-font-body);border:1px solid var(--nt-border)}
+  .nt-ui h4{font-family:var(--nt-font-display);font-weight:700;font-size:30px;margin:6px 0;letter-spacing:-.01em;color:var(--nt-forest-green)}
+  .nt-ui .event{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .nt-ui .ev{background:var(--nt-surface);border:1px solid var(--nt-border);border-radius:var(--nt-radius);overflow:hidden}
+  .nt-ui .ev .img{height:110px;background:linear-gradient(135deg,var(--nt-deep-teal),var(--nt-forest-green) 60%,var(--nt-fold-green))}
+  .nt-ui .ev .bd{padding:14px}
+  .nt-ui .date{font-weight:700;color:var(--nt-success);font-size:13px;letter-spacing:.04em}
+  .nt-ui .btn{background:var(--nt-cta-bg);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-family:var(--nt-font-body)}
+  .nt-ui .btn.mint{background:var(--nt-accent-bg);color:var(--nt-accent-text)}
+  .nt-ui .tag{display:inline-block;background:#FEF3C7;color:#7A4B00;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+  footer{padding:48px 0 80px;color:#6B7280;font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <b>NEXVENTURES · BRAND GUIDE</b>
+  <nav><a href="#nexstream">NexStream</a><a href="#nexticket">NexTicket</a><a href="#motion">Motion</a><a href="#assets">Assets</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <p class="eyebrow">Version 1.0 · December 2026</p>
+  <h1>Two products, one family.</h1>
+  <p>NexStream and NexTicket share the Nex- prefix and a signature move: the <strong>X carries the product</strong>. In NexStream the X holds a play button; in NexTicket it becomes a ticket stub. Everything else (type, colour, tone) is tuned to what each product does.</p>
+</div>
+
+<!-- ================================================================ NEXSTREAM -->
+<section class="brand" id="nexstream" style="background:#fff">
+<div class="wrap">
+  <p class="eyebrow" style="color:#DD4200">Brand 01 · Streaming platform</p>
+  <h2 style="font-family:Montserrat;font-weight:800">NexStream</h2>
+  <p class="lead">Cinematic, energetic, always live. Heavy geometric caps feel like a title card; the orange is a stage light on a dark screen. The UI is <strong>dark-first</strong> so content (posters, video) is the hero.</p>
+
+  <h3>Logo</h3>
+  <div class="grid g2">
+    <div><div class="tile" style="background:#fff"><img src="../logos/nexstream/nexstream-logo-primary.svg" alt="NexStream primary logo"></div><div class="cap">Primary: on white and light backgrounds</div></div>
+    <div><div class="tile dark" style="background:#0E0F11"><img src="../logos/nexstream/nexstream-logo-reversed.svg" alt="NexStream reversed logo"></div><div class="cap">Reversed: default for the product UI (Screen Black #0E0F11)</div></div>
+    <div><div class="tile" style="background:#F3F4F6"><img src="../logos/nexstream/nexstream-logo-mono-black.svg" alt="NexStream mono logo"></div><div class="cap">Mono: single-colour print, embossing, fax/forms</div></div>
+    <div><div class="tile dark" style="background:#DD4200"><img src="../logos/nexstream/nexstream-logo-mono-white.svg" alt="NexStream mono white logo"></div><div class="cap">Mono white: on Stream Orange or photography</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div><div class="tile" style="background:#fff;min-height:180px"><img src="../logos/nexstream/nexstream-mark.svg" alt="NexStream mark" style="width:120px"></div><div class="cap">Mark: X + play</div></div>
+    <div><div class="tile" style="background:#fff;min-height:180px"><img src="../logos/nexstream/nexstream-icon.svg" alt="NexStream app icon" style="width:120px"></div><div class="cap">App icon / favicon</div></div>
+    <div class="card" style="grid-column:span 2">
+      <b>Construction & spacing</b>
+      <ul class="clean">
+        <li><b>Clear space:</b> the height of the “E” (cap height) on all sides.</li>
+        <li><b>Minimum size:</b> wordmark 120 px / 30 mm wide; mark 20 px / 6 mm.</li>
+        <li>The play button keeps its white gap (a knockout, transparent in the SVG) from the X.</li>
+        <li>“NEX” is always ink or white; “STREAM” is always orange, except in mono versions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Logo don’ts</h3>
+  <div class="grid g4">
+    <div class="tile dont" style="background:#fff;min-height:140px;padding:24px"><img src="../logos/nexstream/nexstream-logo-primary.svg" style="transform:scaleX(1.35)" alt=""></div>
+    <div class="tile dont" style="background:#fff;min-height:140px;padding:24px"><img src="../logos/nexstream/nexstream-logo-primary.svg" style="filter:hue-rotate(160deg)" alt=""></div>
+    <div class="tile dont" style="background:#0E0F11;min-height:140px;padding:24px"><img src="../logos/nexstream/nexstream-logo-primary.svg" alt=""></div>
+    <div class="tile dont" style="background:#fff;min-height:140px;padding:24px"><img src="../logos/nexstream/nexstream-logo-primary.svg" style="transform:rotate(-8deg);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.5))" alt=""></div>
+  </div>
+  <div class="cap">Don’t stretch, recolour, place the dark-ink logo on dark backgrounds, or rotate and add effects.</div>
+
+  <h3>Colour</h3>
+  <div class="grid g4">
+    <div class="swatch"><div class="chip" style="background:#DD4200;color:#fff">Primary</div><div class="meta"><b>Stream Orange</b><code>#DD4200 · rgb 221 66 0</code><br>Wordmark, brand moments, large display</div></div>
+    <div class="swatch"><div class="chip" style="background:#FF5401;color:#0E0F11">Accent</div><div class="meta"><b>Live Orange</b><code>#FF5401 · rgb 255 84 1</code><br>Play button, progress bars, links on dark</div></div>
+    <div class="swatch"><div class="chip" style="background:#1A1E1F;color:#fff">Ink</div><div class="meta"><b>Midnight Ink</b><code>#1A1E1F · rgb 26 30 31</code><br>“NEX”, text on light</div></div>
+    <div class="swatch"><div class="chip" style="background:#0E0F11;color:#A3A9B2">Canvas</div><div class="meta"><b>Screen Black</b><code>#0E0F11 · rgb 14 15 17</code><br>App background, player chrome</div></div>
+  </div>
+  <p class="cap" style="margin-top:20px">Orange ramp (use 600 for button fills with white labels)</p>
+  <div class="ramp">
+    <div style="background:#FCF0EB">50<br>FCF0EB</div><div style="background:#F9DDD1">100<br>F9DDD1</div><div style="background:#F3BBA3">200<br>F3BBA3</div><div style="background:#EC9570">300<br>EC9570</div><div style="background:#E46C38">400<br>E46C38</div>
+    <div style="background:#DD4200;color:#fff"><b>500</b>DD4200</div><div style="background:#BE3900;color:#fff">600<br>BE3900</div><div style="background:#9B2F01;color:#fff">700<br>9B2F01</div><div style="background:#782502;color:#fff">800<br>782502</div><div style="background:#581C02;color:#fff">900<br>581C02</div>
+  </div>
+  <p class="cap" style="margin-top:20px">Dark UI neutrals & semantic</p>
+  <div class="ramp" style="grid-template-columns:repeat(10,1fr)">
+    <div style="background:#0E0F11;color:#A3A9B2">bg<br>0E0F11</div><div style="background:#17191C;color:#A3A9B2">surface<br>17191C</div><div style="background:#22252A;color:#A3A9B2">surface-2<br>22252A</div><div style="background:#2E3238;color:#A3A9B2">border<br>2E3238</div><div style="background:#A3A9B2">muted<br>A3A9B2</div><div style="background:#F4F5F6">text<br>F4F5F6</div>
+    <div style="background:#FF2D46;color:#fff">live<br>FF2D46</div><div style="background:#22C55E">success<br>22C55E</div><div style="background:#F5A524">warning<br>F5A524</div><div style="background:#F0384B;color:#fff">error<br>F0384B</div>
+  </div>
+
+  <h3>Accessibility (WCAG 2.1 contrast)</h3>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+    <tr><td>White on Screen Black</td><td>19.2 : 1</td><td><span class="pill pass">AA / AAA</span> body text</td></tr>
+    <tr><td>Muted #A3A9B2 on Screen Black</td><td>8.1 : 1</td><td><span class="pill pass">AAA</span> metadata, captions</td></tr>
+    <tr><td>Live Orange on Screen Black</td><td>5.95 : 1</td><td><span class="pill pass">AA</span> links, active tabs</td></tr>
+    <tr><td>White on Orange 600 #BE3900</td><td>5.5 : 1</td><td><span class="pill pass">AA</span> primary buttons</td></tr>
+    <tr><td>Stream Orange on white / on black</td><td>4.3 / 4.4 : 1</td><td><span class="pill lg">Large only</span> headlines ≥ 24 px, logo</td></tr>
+    <tr><td>Live Orange on white</td><td>3.2 : 1</td><td><span class="pill fail">Not for text</span> icons & fills only</td></tr>
+  </table>
+
+  <h3>Typography</h3>
+  <div class="grid g2">
+    <div class="card typespec">
+      <p class="eyebrow">Display · Montserrat 800 / 900</p>
+      <div class="specimen" style="font-family:Montserrat;font-weight:800">STREAM ON</div>
+      <div style="font-family:Montserrat;font-weight:800;font-size:28px;letter-spacing:-.01em">Continue watching</div>
+      <p class="cap">Geometric grotesque that matches the wordmark’s caps. Use for titles, hero copy, category rails. Uppercase with +2% tracking for short labels; sentence case with −1% tracking for headlines.</p>
+    </div>
+    <div class="card typespec">
+      <p class="eyebrow">Body & UI · Inter 400 / 500 / 600</p>
+      <div class="specimen" style="font-family:Inter;font-weight:600;letter-spacing:-.02em">Aa 1:42:07</div>
+      <p style="font-family:Inter;margin:0">Built for screens and small sizes, with tabular figures for runtimes, timestamps and view counts (<span class="mono">font-feature-settings:"tnum"</span>).</p>
+      <p class="cap">Scale: 48 / 32 / 24 / 18 / 16 (body) / 14 / 12. Line-height 1.5 body, 1.1 display.</p>
+    </div>
+  </div>
+
+  <h3>In product</h3>
+  <div class="ns-ui theme-nexstream">
+    <img src="../logos/nexstream/nexstream-logo-reversed.svg" alt="" style="height:26px">
+    <div style="margin-top:22px"><span class="badge">● LIVE</span></div>
+    <h4>Kigali Night Sessions</h4>
+    <p style="color:var(--ns-text-muted);margin:0 0 16px">Concert · 2h 14m · 4K HDR · 12.4K watching</p>
+    <button class="btn">▶ Watch now</button> <button class="btn ghost">+ My list</button>
+    <div class="row"><div class="poster hot"><span>Trending #1</span></div><div class="poster">New episode</div><div class="poster">Documentary</div><div class="poster">Live sport</div></div>
+  </div>
+
+  <h3>Voice</h3>
+  <div class="grid g3">
+    <div class="card"><b>Immediate</b><p class="cap">“Watch now”, “Live in 5 min”, short verbs that start the show.</p></div>
+    <div class="card"><b>Cinematic</b><p class="cap">Let the content speak; one bold line beats a paragraph.</p></div>
+    <div class="card"><b>Inclusive</b><p class="cap">Plain language; no jargon about codecs or bitrates in UI.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================ NEXTICKET -->
+<section class="brand" id="nexticket" style="background:#F6FAF8">
+<div class="wrap">
+  <p class="eyebrow" style="color:#0A7F4E">Brand 02 · Event ticketing platform</p>
+  <h2 style="font-family:Outfit;font-weight:700;color:#0E4B32">NexTicket</h2>
+  <p class="lead">Friendly, trustworthy, celebratory. Rounded lowercase type is approachable; deep forest greens signal safe payments, and the mint ticket stub is the moment of excitement. The UI is <strong>light-first</strong>, which suits browsing, checkout and scanning at the venue.</p>
+
+  <h3>Logo</h3>
+  <div class="grid g2">
+    <div><div class="tile" style="background:#fff"><img src="../logos/nexticket/nexticket-logo-primary.svg" alt="NexTicket primary logo"></div><div class="cap">Primary: on white and Paper #F6FAF8</div></div>
+    <div><div class="tile dark" style="background:#062B22"><img src="../logos/nexticket/nexticket-logo-reversed.svg" alt="NexTicket reversed logo"></div><div class="cap">Reversed: on Night Forest #062B22 and dark photography</div></div>
+    <div><div class="tile" style="background:#fff"><img src="../logos/nexticket/nexticket-logo-mono-black.svg" alt="NexTicket mono logo"></div><div class="cap">Mono (Forest Green): print, receipts, wristbands</div></div>
+    <div><div class="tile dark" style="background:#0E4B32"><img src="../logos/nexticket/nexticket-logo-mono-white.svg" alt="NexTicket mono white logo"></div><div class="cap">Mono white: on Forest Green or busy imagery</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div><div class="tile" style="background:#fff;min-height:180px"><img src="../logos/nexticket/nexticket-mark.svg" alt="NexTicket mark" style="width:120px"></div><div class="cap">Mark: x + ticket stub</div></div>
+    <div><div class="tile" style="background:#fff;min-height:180px"><img src="../logos/nexticket/nexticket-icon.svg" alt="NexTicket app icon" style="width:120px"></div><div class="cap">App icon / favicon</div></div>
+    <div class="card" style="grid-column:span 2">
+      <b>Construction & spacing</b>
+      <ul class="clean">
+        <li><b>Clear space:</b> the x-height of the “n” on all sides.</li>
+        <li><b>Minimum size:</b> wordmark 100 px / 25 mm wide; mark 20 px / 6 mm.</li>
+        <li>The perforation dots are knocked out (transparent), so they work on any background.</li>
+        <li>The x and stub are always Pass Mint in colour versions; “ne” is Deep Teal, “ticket” is Forest Green.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Colour</h3>
+  <div class="grid g4">
+    <div class="swatch"><div class="chip" style="background:#2AE196;color:#0E4B32">Accent</div><div class="meta"><b>Pass Mint</b><code>#2AE196 · rgb 42 225 150</code><br>x + stub, highlights, accent buttons</div></div>
+    <div class="swatch"><div class="chip" style="background:#0E4B32;color:#fff">Primary</div><div class="meta"><b>Forest Green</b><code>#0E4B32 · rgb 14 75 50</code><br>“ticket”, headings, primary buttons</div></div>
+    <div class="swatch"><div class="chip" style="background:#004B4B;color:#fff">Secondary</div><div class="meta"><b>Deep Teal</b><code>#004B4B · rgb 0 75 75</code><br>“ne”, illustration, gradients</div></div>
+    <div class="swatch"><div class="chip" style="background:#11A465;color:#fff">Support</div><div class="meta"><b>Fold Green</b><code>#11A465 · rgb 17 164 101</code><br>Fold shadow, mint hover/pressed</div></div>
+  </div>
+  <p class="cap" style="margin-top:20px">Mint ramp</p>
+  <div class="ramp">
+    <div style="background:#EEFDF7">50<br>EEFDF7</div><div style="background:#D9FAEC">100<br>D9FAEC</div><div style="background:#B2F4D9">200<br>B2F4D9</div><div style="background:#88EEC4">300<br>88EEC4</div><div style="background:#59E8AD">400<br>59E8AD</div>
+    <div style="background:#2AE196"><b>500</b>2AE196</div><div style="background:#24C382">600<br>24C382</div><div style="background:#1DA16C;color:#fff">700<br>1DA16C</div><div style="background:#167F56;color:#fff">800<br>167F56</div><div style="background:#0F6042;color:#fff">900<br>0F6042</div>
+  </div>
+  <p class="cap" style="margin-top:20px">Forest ramp</p>
+  <div class="ramp">
+    <div style="background:#ECF1EF">50<br>ECF1EF</div><div style="background:#D4DFDA">100<br>D4DFDA</div><div style="background:#A8BEB5">200<br>A8BEB5</div><div style="background:#789A8C">300<br>789A8C</div><div style="background:#43735F;color:#fff">400<br>43735F</div>
+    <div style="background:#0E4B32;color:#fff"><b>500</b>0E4B32</div><div style="background:#0C3F2A;color:#fff">600<br>0C3F2A</div><div style="background:#093221;color:#fff">700<br>093221</div><div style="background:#072418;color:#fff">800<br>072418</div><div style="background:#041810;color:#fff">900<br>041810</div>
+  </div>
+  <p class="cap" style="margin-top:20px">Light UI neutrals & semantic</p>
+  <div class="ramp">
+    <div style="background:#F6FAF8">paper<br>F6FAF8</div><div style="background:#FFFFFF">surface<br>FFFFFF</div><div style="background:#DCE7E2">border<br>DCE7E2</div><div style="background:#5B6F67;color:#fff">muted<br>5B6F67</div><div style="background:#0B1F18;color:#fff">text<br>0B1F18</div><div style="background:#062B22;color:#fff">night<br>062B22</div>
+    <div style="background:#0A7F4E;color:#fff">success<br>0A7F4E</div><div style="background:#F5A524">warning<br>F5A524</div><div style="background:#E5484D;color:#fff">error<br>E5484D</div><div style="background:#2F7FD8;color:#fff">info<br>2F7FD8</div>
+  </div>
+
+  <h3>Accessibility (WCAG 2.1 contrast)</h3>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+    <tr><td>Text #0B1F18 on Paper</td><td>16.3 : 1</td><td><span class="pill pass">AAA</span> body text</td></tr>
+    <tr><td>White on Forest Green</td><td>10.1 : 1</td><td><span class="pill pass">AAA</span> primary buttons</td></tr>
+    <tr><td>Forest Green on Pass Mint</td><td>5.9 : 1</td><td><span class="pill pass">AA</span> accent buttons, “Get tickets”</td></tr>
+    <tr><td>Muted #5B6F67 on Paper</td><td>5.1 : 1</td><td><span class="pill pass">AA</span> secondary text</td></tr>
+    <tr><td>Success #0A7F4E on white</td><td>5.05 : 1</td><td><span class="pill pass">AA</span> links, dates, confirmations</td></tr>
+    <tr><td>Pass Mint on Night Forest</td><td>8.9 : 1</td><td><span class="pill pass">AAA</span> accents in dark mode</td></tr>
+    <tr><td>Pass Mint on white</td><td>1.7 : 1</td><td><span class="pill fail">Never for text</span> fills & illustration only</td></tr>
+  </table>
+
+  <h3>Typography</h3>
+  <div class="grid g2">
+    <div class="card typespec">
+      <p class="eyebrow">Display · Outfit 600 / 700</p>
+      <div class="specimen" style="font-family:Outfit;font-weight:700;color:#0E4B32">get your seat</div>
+      <div style="font-family:Outfit;font-weight:700;font-size:28px;color:#0E4B32">Afrobeats Festival 2027</div>
+      <p class="cap">Rounded geometric sans that echoes the lowercase wordmark. Use for event names, headings and the price on the ticket. Sentence or lowercase; avoid all caps except tiny labels.</p>
+    </div>
+    <div class="card typespec">
+      <p class="eyebrow">Body & UI · DM Sans 400 / 500 / 700</p>
+      <div class="specimen" style="font-family:'DM Sans';font-weight:700">Sat 14 Mar</div>
+      <p style="font-family:'DM Sans';margin:0">Warm, highly legible at checkout sizes, with clear numerals for dates, seats and prices. Use 700 for dates and totals.</p>
+      <p class="cap">Scale: 44 / 32 / 24 / 18 / 16 (body) / 14 / 12. Radius 14 px cards, pill buttons.</p>
+    </div>
+  </div>
+
+  <h3>In product</h3>
+  <div class="nt-ui theme-nexticket">
+    <img src="../logos/nexticket/nexticket-logo-primary.svg" alt="" style="height:30px">
+    <h4 style="margin-top:20px">Events this weekend</h4>
+    <div class="event">
+      <div class="ev"><div class="img"></div><div class="bd"><div class="date">SAT 14 MAR · 19:00</div><div style="font-family:Outfit;font-weight:700;font-size:20px;margin:4px 0">Kigali Jazz Junction</div><div style="color:var(--nt-text-muted);font-size:14px;margin-bottom:12px">BK Arena · from RWF 10,000</div><button class="btn mint">Get tickets</button> <span class="tag">Few left</span></div></div>
+      <div class="ev"><div class="img" style="background:linear-gradient(135deg,#0E4B32,#2AE196)"></div><div class="bd"><div class="date">SUN 15 MAR · 15:00</div><div style="font-family:Outfit;font-weight:700;font-size:20px;margin:4px 0">Tech Summit Africa</div><div style="color:var(--nt-text-muted);font-size:14px;margin-bottom:12px">Convention Centre · from RWF 25,000</div><button class="btn">Book now</button></div></div>
+    </div>
+  </div>
+
+  <h3>Voice</h3>
+  <div class="grid g3">
+    <div class="card"><b>Welcoming</b><p class="cap">“You’re in!”, “See you there”: celebrate the purchase.</p></div>
+    <div class="card"><b>Clear</b><p class="cap">Dates, venue, price and fees up front. No surprises at checkout.</p></div>
+    <div class="card"><b>Trustworthy</b><p class="cap">Confirm every step: payment, seat, QR code ready.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================ MOTION -->
+<section class="brand" id="motion" style="background:#fff">
+<div class="wrap">
+  <p class="eyebrow">Motion</p>
+  <h2>Logo animation</h2>
+  <p class="lead">Animated SVGs, about 2 s, no JavaScript. They play once and hold, or use the <code>-loop</code> files. Motion is switched off automatically for users with “reduce motion” enabled.</p>
+  <div class="grid g2" style="margin-top:24px">
+    <div><div class="anim-stage" style="background:#0E0F11"><img class="anim" src="../logos/nexstream/nexstream-logo-animated-dark.svg" alt="NexStream animated"><button class="replay" style="background:#22252A;color:#fff">↻ Replay</button></div>
+      <p class="cap"><b>NexStream: “Press play.”</b> The X slams in, the play button spins into its slot, NEX and STREAM slide out from the X like a stream starting, then the play button pulses once.</p></div>
+    <div><div class="anim-stage" style="background:#F6FAF8;border:1px solid #DCE7E2"><img class="anim" src="../logos/nexticket/nexticket-logo-animated.svg" alt="NexTicket animated"><button class="replay" style="background:#0E4B32;color:#fff">↻ Replay</button></div>
+      <p class="cap"><b>NexTicket: “Ticket drop.”</b> The x spins in, the ticket stub drops into place above it like a pass being handed over, letters pop up from the baseline, then the stub gives a small celebratory wiggle.</p></div>
+    <div><div class="anim-stage" style="background:#fff;border:1px solid #E4E6EA"><img class="anim" src="../logos/nexstream/nexstream-logo-animated.svg" alt="NexStream animated on light"><button class="replay" style="background:#1A1E1F;color:#fff">↻ Replay</button></div></div>
+    <div><div class="anim-stage" style="background:#062B22"><img class="anim" src="../logos/nexticket/nexticket-logo-animated-dark.svg" alt="NexTicket animated on dark"><button class="replay" style="background:#2AE196;color:#0E4B32">↻ Replay</button></div></div>
+  </div>
+  <h3>Motion principles</h3>
+  <div class="grid g2">
+    <div class="card"><b>NexStream</b><ul class="clean"><li>Fast, decisive, horizontal: content flowing.</li><li>Easing <span class="mono">cubic-bezier(.22,1,.36,1)</span> (expo-out).</li><li>UI transitions 200–320 ms; the play icon may overshoot.</li></ul></div>
+    <div class="card"><b>NexTicket</b><ul class="clean"><li>Bouncy, vertical, playful: things land in your hand.</li><li>Easing <span class="mono">cubic-bezier(.34,1.56,.64,1)</span> (back-out).</li><li>Use the stub wiggle for “purchase confirmed”.</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================ ASSETS -->
+<section class="brand" id="assets" style="background:#F3F4F6">
+<div class="wrap">
+  <p class="eyebrow">Assets</p>
+  <h2>Files</h2>
+  <table>
+    <tr><th>File</th><th>Use</th></tr>
+    <tr><td class="mono">logos/&lt;brand&gt;/&lt;brand&gt;-logo-primary.svg</td><td>Default full-colour logo</td></tr>
+    <tr><td class="mono">…-logo-reversed.svg</td><td>On dark backgrounds</td></tr>
+    <tr><td class="mono">…-logo-mono-black.svg / -mono-white.svg</td><td>Single-colour</td></tr>
+    <tr><td class="mono">…-mark.svg / -icon.svg</td><td>Symbol only / 512 px app icon tile</td></tr>
+    <tr><td class="mono">…-logo-animated[-dark][-loop].svg</td><td>Intro animation (web, splash screens)</td></tr>
+    <tr><td class="mono">videos/&lt;brand&gt;/…-intro-16x9-{light,dark}.mp4</td><td>1920×1080, 60 fps, 5 s: presentations, YouTube, web hero</td></tr>
+    <tr><td class="mono">…-intro-4k-*.mp4</td><td>3840×2160: big screens, event displays</td></tr>
+    <tr><td class="mono">…-intro-1x1-*.mp4 / -9x16-*.mp4</td><td>Instagram/LinkedIn feed · Reels, TikTok, Stories, app splash</td></tr>
+    <tr><td class="mono">…-intro-alpha-for-{light,dark}-bg.mov</td><td>ProRes 4444 with transparency: drop over footage in Premiere, Final Cut, After Effects, Keynote</td></tr>
+    <tr><td class="mono">brand-guide/tokens.css</td><td>Colour, type and radius tokens as CSS variables</td></tr>
+    <tr><td class="mono">tools/build_logos.py · build_animations.py</td><td>Regenerate every SVG after editing colours or geometry</td></tr>
+    <tr><td class="mono">tools/render_video.mjs · encode_video.sh</td><td>Re-render the videos from the animated SVGs (headless Chrome + ffmpeg)</td></tr>
+  </table>
+  <p class="cap" style="margin-top:16px">All SVG letterforms are vector shapes with named layers (<span class="mono">#nex</span>, <span class="mono">#x-mark</span>, <span class="mono">#play</span>, <span class="mono">#ticket-stub</span>…), so they open and edit cleanly in Figma, Illustrator, Inkscape and Affinity, with no fonts needed.</p>
+  <h3>Tokens (excerpt)</h3>
+<pre>.theme-nexstream { --ns-stream-orange:#DD4200; --ns-live-orange:#FF5401; --ns-midnight-ink:#1A1E1F; --ns-bg:#0E0F11;
+                   --ns-font-display:"Montserrat"; --ns-font-body:"Inter"; }
+.theme-nexticket { --nt-pass-mint:#2AE196; --nt-forest-green:#0E4B32; --nt-deep-teal:#004B4B; --nt-bg:#F6FAF8;
+                   --nt-font-display:"Outfit"; --nt-font-body:"DM Sans"; }</pre>
+</div>
+</section>
+
+<footer><div class="wrap">Nexventures Brand Guide v1.0 · NexStream & NexTicket</div></footer>
+
+<script>
+  // Replay: re-assigning src restarts the SVG's CSS animation
+  document.querySelectorAll('.anim-stage').forEach(stage => {
+    const img = stage.querySelector('img'), btn = stage.querySelector('.replay');
+    btn.addEventListener('click', () => { const s = img.src.split('?')[0]; img.src = s + '?t=' + Date.now(); });
+  });
+</script>
+</body>
+</html>

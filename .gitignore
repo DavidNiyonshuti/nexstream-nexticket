@@ -1,0 +1,15 @@
+# dependencies & builds
+node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# local / editor
+.DS_Store
+.env*
+!.env.example
+.claude/settings.local.json
+
+# large ProRes masters (regenerate with tools/encode_video.sh)
+videos/**/*.mov

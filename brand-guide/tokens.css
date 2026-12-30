@@ -1,0 +1,90 @@
+/* =====================================================================
+   Nexventures brand tokens — NexStream & NexTicket
+   Fonts (Google Fonts):
+   https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap
+   ===================================================================== */
+
+/* ---------------------------------------------------------- NexStream
+   Streaming platform · dark-first · cinematic, energetic, "always live" */
+.theme-nexstream {
+  /* Brand */
+  --ns-stream-orange: #DD4200;   /* wordmark "STREAM", primary brand */
+  --ns-live-orange:   #FF5401;   /* play button, live accents, links on dark */
+  --ns-midnight-ink:  #1A1E1F;   /* wordmark "NEX", text on light */
+  --ns-screen-black:  #0E0F11;   /* app background */
+
+  /* Orange ramp */
+  --ns-orange-50:  #FCF0EB;  --ns-orange-100: #F9DDD1;  --ns-orange-200: #F3BBA3;
+  --ns-orange-300: #EC9570;  --ns-orange-400: #E46C38;  --ns-orange-500: #DD4200;
+  --ns-orange-600: #BE3900;  --ns-orange-700: #9B2F01;  --ns-orange-800: #782502;
+  --ns-orange-900: #581C02;
+
+  /* Neutrals (dark UI) */
+  --ns-bg:          #0E0F11;
+  --ns-surface:     #17191C;
+  --ns-surface-2:   #22252A;
+  --ns-border:      #2E3238;
+  --ns-text:        #F4F5F6;
+  --ns-text-muted:  #A3A9B2;
+
+  /* Semantic */
+  --ns-live:     #FF2D46;   /* LIVE badge */
+  --ns-success:  #22C55E;
+  --ns-warning:  #F5A524;
+  --ns-error:    #F0384B;
+
+  /* Usage */
+  --ns-cta-bg:   var(--ns-orange-600);  /* white label passes AA (5.5:1) */
+  --ns-cta-text: #FFFFFF;
+  --ns-link-on-dark: var(--ns-live-orange);
+
+  /* Type */
+  --ns-font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --ns-font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ns-radius: 10px;
+}
+
+/* ---------------------------------------------------------- NexTicket
+   Event ticketing · light-first · friendly, trustworthy, celebratory */
+.theme-nexticket {
+  /* Brand */
+  --nt-pass-mint:     #2AE196;   /* the x + ticket stub, highlights */
+  --nt-fold-green:    #11A465;   /* fold shadow, mint hover */
+  --nt-forest-green:  #0E4B32;   /* wordmark "ticket", primary text/CTA */
+  --nt-deep-teal:     #004B4B;   /* wordmark "ne", secondary brand */
+  --nt-night-forest:  #062B22;   /* dark backgrounds */
+
+  /* Ramps */
+  --nt-mint-50:  #EEFDF7;  --nt-mint-100: #D9FAEC;  --nt-mint-200: #B2F4D9;
+  --nt-mint-300: #88EEC4;  --nt-mint-400: #59E8AD;  --nt-mint-500: #2AE196;
+  --nt-mint-600: #24C382;  --nt-mint-700: #1DA16C;  --nt-mint-800: #167F56;
+  --nt-mint-900: #0F6042;
+  --nt-forest-50:  #ECF1EF; --nt-forest-100: #D4DFDA; --nt-forest-200: #A8BEB5;
+  --nt-forest-300: #789A8C; --nt-forest-400: #43735F; --nt-forest-500: #0E4B32;
+  --nt-forest-600: #0C3F2A; --nt-forest-700: #093221; --nt-forest-800: #072418;
+  --nt-forest-900: #041810;
+
+  /* Neutrals (light UI) */
+  --nt-bg:          #F6FAF8;
+  --nt-surface:     #FFFFFF;
+  --nt-border:      #DCE7E2;
+  --nt-text:        #0B1F18;
+  --nt-text-muted:  #5B6F67;
+
+  /* Semantic */
+  --nt-success:  #0A7F4E;   /* also link colour on light (5.0:1) */
+  --nt-warning:  #F5A524;   /* "few tickets left" */
+  --nt-error:    #E5484D;   /* sold out / payment error */
+  --nt-info:     #2F7FD8;
+
+  /* Usage */
+  --nt-cta-bg:   var(--nt-forest-green);  /* white label 10.1:1 */
+  --nt-cta-text: #FFFFFF;
+  --nt-accent-bg:   var(--nt-pass-mint);  /* forest label 5.9:1 */
+  --nt-accent-text: var(--nt-forest-green);
+
+  /* Type */
+  --nt-font-display: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --nt-font-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nt-radius: 14px;
+}
