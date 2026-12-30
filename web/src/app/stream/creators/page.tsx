@@ -46,7 +46,7 @@ export default function CreatorsPage() {
         <div className="rounded-[28px] bg-ns-bg/60 p-7 text-white ring-1 ring-white/15 backdrop-blur-2xl backdrop-saturate-150 md:p-8">
           <h2 className="font-ns-display text-2xl font-extrabold">Creator studio</h2>
           <p className="mt-1 text-sm text-white/60">Sign in, or apply to stream your events.</p>
-          <PartnerAuthForm kind="creator" tone="dark" home="/stream" />
+          <PartnerAuthForm dashboard="/studio" kind="creator" tone="dark" home="/stream" />
           <p className="mt-6 border-t border-white/10 pt-4 text-center text-xs text-white/50">
             Just watching? <Link href="/stream/login" className="text-white underline-offset-4 hover:underline">Viewer sign in</Link>
           </p>

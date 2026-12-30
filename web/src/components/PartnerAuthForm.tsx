@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, Eye, EyeOff, Loader2 } from "lucide-react";
 
@@ -12,14 +13,14 @@ const copy = {
     typeLabel: "What will you stream?",
     types: ["Concerts", "Sports", "Talks & conferences", "Comedy", "Culture", "Festivals"],
     done: "Application received",
-    doneSub: "We review new creators within 2 working days. Your creator dashboard is on its way.",
+    doneSub: "We review new creators within 2 working days. Meanwhile, take a look around your dashboard.",
   },
   organizer: {
     orgLabel: "Organisation name",
     typeLabel: "What do you organise?",
     types: ["Concerts", "Sports", "Conferences", "Comedy", "Theatre", "Festivals", "Other"],
     done: "Application received",
-    doneSub: "We verify new organisers within 24 hours. Your organiser dashboard is on its way.",
+    doneSub: "We verify new organisers within 24 hours. Meanwhile, take a look around your dashboard.",
   },
 } as const;
 
@@ -27,7 +28,8 @@ const copy = {
  * Partner (creator / organiser) sign in + apply. Front end only:
  * validates, then shows a success state. Dashboards are built later.
  */
-export function PartnerAuthForm({ kind, tone, home }: { kind: Kind; tone: "dark" | "light"; home: string }) {
+export function PartnerAuthForm({ kind, tone, home, dashboard }: { kind: Kind; tone: "dark" | "light"; home: string; dashboard: string }) {
+  const router = useRouter();
   const [mode, setMode] = useState<"in" | "apply">("in");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,9 +48,12 @@ export function PartnerAuthForm({ kind, tone, home }: { kind: Kind; tone: "dark"
     return (
       <div className="mt-6 rounded-2xl p-6 text-center ring-1 ring-current/10" role="status">
         <BadgeCheck className={`mx-auto size-12 ${dark ? "text-ns-live" : "text-nt-success"}`} />
-        <p className="mt-3 text-xl font-bold">{done === "apply" ? c.done : "Signed in"}</p>
-        <p className={`mt-1 text-sm ${muted}`}>{done === "apply" ? c.doneSub : "Your dashboard is coming soon. For now, explore the platform."}</p>
-        <Link href={home} className={`mt-5 inline-flex rounded-full px-5 py-3 font-semibold ${primary}`}>Back to {kind === "creator" ? "NexStream" : "NexTicket"}</Link>
+        <p className="mt-3 text-xl font-bold">{c.done}</p>
+        <p className={`mt-1 text-sm ${muted}`}>{c.doneSub}</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          <Link href={dashboard} className={`inline-flex rounded-full px-5 py-3 font-semibold ${primary}`}>Preview your dashboard</Link>
+          <Link href={home} className={`inline-flex rounded-full px-5 py-3 font-semibold ${muted}`}>Back to {kind === "creator" ? "NexStream" : "NexTicket"}</Link>
+        </div>
       </div>
     );
   }
@@ -76,7 +81,10 @@ export function PartnerAuthForm({ kind, tone, home }: { kind: Kind; tone: "dark"
         onSubmit={(e) => {
           e.preventDefault();
           setBusy(true);
-          setTimeout(() => { setBusy(false); setDone(mode); }, 800);
+          setTimeout(() => {
+            if (mode === "in") { router.push(dashboard); return; }
+            setBusy(false); setDone(mode);
+          }, 800);
         }}
       >
         {mode === "apply" && (

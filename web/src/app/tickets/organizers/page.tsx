@@ -28,7 +28,7 @@ export default function OrganizersPage() {
         <div className="mx-auto my-auto w-full max-w-sm py-12">
           <h1 className="font-nt-display text-4xl font-bold tracking-tight text-nt-forest">Organizer hub</h1>
           <p className="mt-2 text-nt-muted">Sign in, or apply to sell tickets.</p>
-          <PartnerAuthForm kind="organizer" tone="light" home="/tickets" />
+          <PartnerAuthForm dashboard="/hub" kind="organizer" tone="light" home="/tickets" />
           <p className="mt-8 border-t border-nt-border pt-4 text-center text-xs text-nt-muted">
             Buying tickets? <Link href="/tickets/login" className="font-semibold text-nt-success underline-offset-4 hover:underline">Fan sign in</Link>
           </p>

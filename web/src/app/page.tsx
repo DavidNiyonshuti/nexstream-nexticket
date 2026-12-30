@@ -22,6 +22,9 @@ export default function Home() {
           Open NexTicket <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
         </span>
       </Link>
+      <Link href="/signin/admin" className="fixed bottom-4 right-4 rounded-full bg-white/80 px-3 py-1.5 text-xs font-medium text-zinc-600 ring-1 ring-black/10 backdrop-blur hover:text-zinc-900">
+        Admin
+      </Link>
     </main>
   );
 }
